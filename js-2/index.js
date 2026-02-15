@@ -1,15 +1,18 @@
+// gating all the value *****************************************************
+    // const income = parseFloat(document.getElementById("income").value);
+    // const software =parseFloat( document.getElementById("software").value);
+    // const courses = parseFloat(document.getElementById("courses").value);
+    // const internet = parseFloat(document.getElementById("internet").value);
+    
+
+// add event listener for calculate button *****************************************************
 const calculateButton=document.getElementById("calculate");
 // console.log(calculateButton);
 calculateButton.addEventListener("click",function(){
-    const income = parseFloat(document.getElementById("income").value);
-    // console.log(income);
-    // console.log(income);
+     const income = parseFloat(document.getElementById("income").value);
     const software =parseFloat( document.getElementById("software").value);
-    // console.log(software);
     const courses = parseFloat(document.getElementById("courses").value);
-    // console.log(courses);
     const internet = parseFloat(document.getElementById("internet").value);
-    // console.log(internet);
     // console.log({income,software,courses,internet});
     const totalExpenses =software + courses + internet;
     // console.log(totalExpenses);
@@ -22,4 +25,27 @@ calculateButton.addEventListener("click",function(){
 
     const result = document.getElementById("results");
     result.classList.remove("hidden");
+})
+
+// add event listener for savings calculate button ************************************************************
+const calculateSavingsButton = document.getElementById("calculate-savings")
+calculateSavingsButton.addEventListener("click",function(){
+    const savingPercentage = parseFloat(document.getElementById('savings').value)
+    // console.log(savingPercentage);
+     const income = parseFloat(document.getElementById("income").value);
+    const software =parseFloat( document.getElementById("software").value);
+    const courses = parseFloat(document.getElementById("courses").value);
+    const internet = parseFloat(document.getElementById("internet").value);
+     const totalExpenses =software + courses + internet;
+      const balance = income - totalExpenses;
+
+      const savingAmount =(savingPercentage * balance)/ 100;
+
+      const remainingBalance = balance - savingAmount;
+    //   console.log(savingAmount);
+      const savingElement = document.getElementById("savings-amount");
+      savingElement.innerText = savingAmount.toFixed(2);
+
+      const remainingElement = document.getElementById("remaining-balance");
+      remainingElement.innerText = remainingBalance.toFixed(2);
 })
